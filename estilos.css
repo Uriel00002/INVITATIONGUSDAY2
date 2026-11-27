@@ -1,0 +1,213 @@
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #252541;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* MENSAJES DE INTRODUCCIÓN */
+#mensajeInicial,
+#segundoMensaje {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+
+    width: calc(100% - 20px);
+    height: calc(100dvh - 20px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    text-align: center;
+    color: white;
+
+    /* BORDE NEÓN DEGRADADO */
+    border: 3px solid transparent;
+    border-radius: 25px;
+
+    background:
+        linear-gradient(#252541, #252541) padding-box,
+        linear-gradient(
+            135deg,
+            #a855f7,
+            #2563eb,
+            #d946ef,
+            #f59e0b,
+            #a855f7
+        ) border-box;
+
+    /* RESPLANDOR NEÓN */
+    box-shadow:
+        0 0 8px #a855f7,
+        0 0 15px #2563eb,
+        0 0 25px rgba(217, 70, 239, 0.6),
+        0 0 35px rgba(168, 85, 247, 0.4);
+
+    transition: opacity 0.6s ease;
+}
+
+/* CONTENIDO DEL PRIMER MENSAJE */
+.contenido-mensaje {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+/* TEXTO TOCA LA PANTALLA */
+.contenido-mensaje p {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #d946ef;
+
+    text-shadow:
+        0 0 5px #d946ef,
+        0 0 12px #a855f7;
+
+    animation: parpadeo 1.5s infinite;
+}
+
+/* ANIMACIÓN DEL TEXTO */
+@keyframes parpadeo {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* SEGUNDO MENSAJE */
+#segundoMensaje {
+    display: none;
+    opacity: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#segundoMensaje h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+/* EFECTO PARA OCULTAR MENSAJES */
+.ocultar {
+    opacity: 0 !important;
+}
+
+/* TARJETA CON IMAGEN A PANTALLA COMPLETA */
+.contenedor {
+    display: none;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100dvh;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    background-image: url("img.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* CONTENIDO DE LA INVITACIÓN */
+#invitacion {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#invitacion.mostrar {
+    opacity: 1;
+}
+
+/* CONTENEDOR INTERNO */
+.contenido-invitacion {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MENSAJE PARA COMPUTADORA */
+.mensaje-pc {
+    display: none;
+}
+
+/* VISTA PARA COMPUTADORAS Y TABLETS */
+@media screen and (min-width: 601px) {
+
+    body {
+        background: #252541;
+    }
+
+    #mensajeInicial,
+    #segundoMensaje,
+    .contenedor {
+        display: none !important;
+    }
+
+    .mensaje-pc {
+        display: flex;
+
+        width: 100%;
+        height: 100dvh;
+
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        padding: 30px;
+    }
+
+    .mensaje-pc h1 {
+        font-size: 55px;
+        color: white;
+    }
+}
