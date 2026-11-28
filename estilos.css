@@ -16,7 +16,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #252541;
+    background: #000;
     font-family: Arial, sans-serif;
     overflow: hidden;
 }
@@ -44,7 +44,7 @@ body {
     border-radius: 25px;
 
     background:
-        linear-gradient(#252541, #252541) padding-box,
+        linear-gradient(#19192c, #252541) padding-box,
         linear-gradient(
             135deg,
             #a855f7,
